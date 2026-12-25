@@ -36,7 +36,9 @@ jobs:
                 run: |
                     sdk=$(awk -F'"' '/^android-compileSdk =/ {print $2}' gradle/libs.versions.toml)
                     minor=$(awk -F'"' '/^android-compileSdkMinor =/ {print $2}' gradle/libs.versions.toml)
-                    sdkmanager "platforms;android-$sdk.$minor"
+                    # Git Bash не подставляет .bat к имени команды
+                    if [ "$RUNNER_OS" = "Windows" ]; then manager=sdkmanager.bat; else manager=sdkmanager; fi
+                    "$manager" "platforms;android-$sdk.$minor"
             -   name: Check KMP boundaries
                 if: runner.os == 'Linux'
                 run: python3 scripts/check_shared_logic.py
