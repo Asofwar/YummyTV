@@ -43,7 +43,10 @@ jobs:
                 if: runner.os == 'Linux'
                 run: python3 scripts/check_shared_logic.py
             -   name: Check shared and desktop code
-                run: ./gradlew :core:model:jvmTest desktopTest :desktopApp:test :desktopApp:classes
+                run: |
+                    # Тесты навигации открывают окно, а на Linux-раннере нет дисплея
+                    if [ "$RUNNER_OS" = "Linux" ]; then display="xvfb-run -a"; else display=""; fi
+                    $display ./gradlew :core:model:jvmTest desktopTest :desktopApp:test :desktopApp:classes
             -   name: Android host tests and Android app
                 if: runner.os == 'Linux'
                 run: ./gradlew testAndroidHostTest :app:assembleDebug testDebugUnitTest
