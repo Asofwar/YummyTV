@@ -186,6 +186,8 @@
     <string name="player_video_enhancement_hint">Резкость — лёгкая, Апскейл чистит линии, но тяжелее</string>
     <string name="player_video_enhancement_sharpen">Резкость</string>
     <string name="player_video_enhancement_quality">Апскейл</string>
+    <string name="player_video_enhancement_upscale_fhd">Увеличение до 1080p (тест)</string>
+    <string name="player_video_enhancement_upscale_uhd">Увеличение до 4K (тест)</string>
     <string name="player_video_enhancement_picture_mode_hint">Резкость и Апскейл обрабатывают кадр на GPU: настройки изображения телевизора (режим картинки, яркость, цвет) при этом не действуют</string>
     <string name="player_volume_stabilization_hint">Выравнивает громкие и тихие сцены</string>
     <string name="player_toggle_on">Вкл</string>
@@ -255,6 +257,7 @@
     <string name="player_menu_cast_pip">PiP и Cast</string>
     <string name="player_diag_buffer">Буфер: %1$s с вперёд, всего %2$s с, %3$s, play=%4$s</string>
     <string name="player_diag_video">Видео: %1$dx%2$d, %3$s Мбит/с %4$s, пропущено %5$d, сеть %6$s Мбит/с</string>
+    <string name="player_diag_output">Вывод: экран %1$dx%2$d (макс. %3$dx%4$d), поверхность %5$dx%6$d, источник %7$dx%8$d</string>
     <string name="player_diag_system">Устройство: %1$s, Android %2$s (API %3$d), RAM %4$d/%5$d МБ, %6$s</string>
     <string name="player_opensubtitles_title">OpenSubtitles</string>
     <string name="player_opensubtitles_find_action">Найти в OpenSubtitles</string>

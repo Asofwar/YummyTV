@@ -20,6 +20,11 @@ Anime4K — https://github.com/bloc97/Anime4K
   Deblur DoG ("Sharpen" mode). The full MIT text ships with the shader in
   feature/player/ui-common-android/src/main/assets/video-enhancement/Anime4K_Restore_CNN_S.glsl.
 
+Snapdragon Game Super Resolution 1 — https://github.com/SnapdragonStudios/snapdragon-gsr
+  Copyright (c) 2023-2025, Qualcomm Innovation Center, Inc. BSD 3-Clause License.
+  "Enlarge to 1080p/4K" modes in the player. The full license text ships with the shader in
+  feature/player/ui-common-android/src/main/assets/video-enhancement/sgsr_upscale.frag.
+
 Animeko — https://github.com/open-ani/animeko
   GNU AGPLv3. The Media3 GlEffect adaptation of the Anime4K Restore passes
   (Anime4kRestoreGlEffect and the restore_pass_N.frag templates) is based on it.

@@ -158,6 +158,8 @@ import su.afk.yummy.tv.feature.settings.resources.settings_torrent_sort_title_na
 import su.afk.yummy.tv.feature.settings.resources.settings_video_enhancement_off
 import su.afk.yummy.tv.feature.settings.resources.settings_video_enhancement_quality
 import su.afk.yummy.tv.feature.settings.resources.settings_video_enhancement_sharpen
+import su.afk.yummy.tv.feature.settings.resources.settings_video_enhancement_upscale_fhd
+import su.afk.yummy.tv.feature.settings.resources.settings_video_enhancement_upscale_uhd
 @Composable
 fun SeasonalTheme.enabledHint(): String = stringResource(
     when (this) {
@@ -304,7 +306,6 @@ fun PosterCardSize.label(): String = stringResource(
         PosterCardSize.LARGE -> Res.string.settings_poster_card_size_large
     },
 )
-
 
 @Composable
 fun LibraryContinueWatchingCardSize.label(): String = stringResource(
@@ -562,5 +563,7 @@ fun VideoEnhancementMode.label(): String = stringResource(
         VideoEnhancementMode.OFF -> Res.string.settings_video_enhancement_off
         VideoEnhancementMode.SHARPEN -> Res.string.settings_video_enhancement_sharpen
         VideoEnhancementMode.QUALITY -> Res.string.settings_video_enhancement_quality
+        VideoEnhancementMode.UPSCALE_FHD -> Res.string.settings_video_enhancement_upscale_fhd
+        VideoEnhancementMode.UPSCALE_UHD -> Res.string.settings_video_enhancement_upscale_uhd
     },
 )

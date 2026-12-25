@@ -16,7 +16,7 @@ import su.afk.yummy.tv.core.preferences.settings.PlayerSettingsStore
 /**
  * Отладочный приёмник для покадрового сравнения видеоэффектов. Регистрируется только в debuggable-сборках.
  *
- * - `--es enhancement OFF|SHARPEN|QUALITY` — записывает режим улучшения видео; плеер применяет его так же, как
+ * - `--es enhancement OFF|SHARPEN|QUALITY|UPSCALE_FHD|UPSCALE_UHD` — записывает режим улучшения видео; плеер применяет его так же, как
  *   при выборе в меню (включение перезапускает поток, выключение пересобирает плеер, см. [PlayerVideoEnhancement]).
  * - `--ez deblur true|false` — то же для SHARPEN/OFF.
  * - `--el pos_ms N` — точная перемотка с паузой, чтобы снять кадр скриншотом.

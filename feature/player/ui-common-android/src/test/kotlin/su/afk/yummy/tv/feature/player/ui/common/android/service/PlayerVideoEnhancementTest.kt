@@ -173,6 +173,7 @@ class PlayerVideoEnhancementTest : BaseUnitTest() {
                 VideoEnhancementMode.OFF -> emptyList()
                 VideoEnhancementMode.SHARPEN -> sharpenEffects
                 VideoEnhancementMode.QUALITY -> qualityEffects
+                VideoEnhancementMode.UPSCALE_FHD, VideoEnhancementMode.UPSCALE_UHD -> error("Not used here")
             }
         },
         rebuildPlayer = { rebuildRequests++ },

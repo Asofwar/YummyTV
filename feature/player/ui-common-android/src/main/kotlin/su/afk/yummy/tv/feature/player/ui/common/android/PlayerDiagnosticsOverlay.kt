@@ -23,12 +23,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.media3.common.Player
 import kotlinx.coroutines.delay
+import su.afk.yummy.tv.feature.player.presentation.R
 import su.afk.yummy.tv.feature.player.ui.common.android.model.PlayerDiagnosticsInfo
 import su.afk.yummy.tv.feature.player.ui.common.android.utils.buildDiagnosticsInfo
 import su.afk.yummy.tv.feature.player.ui.common.android.utils.playbackStateName
 import su.afk.yummy.tv.feature.player.ui.common.android.utils.toMbpsText
 import su.afk.yummy.tv.feature.player.ui.common.android.utils.toSecondsText
-import su.afk.yummy.tv.feature.player.presentation.R
 
 private const val TICK_MS = 1000L
 
@@ -59,7 +59,7 @@ fun PlayerDiagnosticsOverlay(
     }
     LaunchedEffect(player) {
         while (true) {
-            info = player.buildDiagnosticsInfo(context, dropped, bandwidth)
+            info = player.buildDiagnosticsInfo(context, dropped, bandwidth, signals.decoderInputSize.value)
             delay(TICK_MS)
         }
     }
@@ -81,6 +81,17 @@ fun PlayerDiagnosticsOverlay(
             data.videoCodec.orEmpty(),
             data.droppedFrames,
             data.bandwidthBps.toMbpsText(),
+        ),
+        stringResource(
+            R.string.player_diag_output,
+            data.displayWidth,
+            data.displayHeight,
+            data.maxDisplayWidth,
+            data.maxDisplayHeight,
+            data.surfaceWidth,
+            data.surfaceHeight,
+            data.sourceWidth,
+            data.sourceHeight,
         ),
         stringResource(
             R.string.player_diag_system,

@@ -170,6 +170,8 @@
     <string name="settings_video_enhancement_off">Выкл</string>
     <string name="settings_video_enhancement_sharpen">Резкость</string>
     <string name="settings_video_enhancement_quality">Апскейл</string>
+    <string name="settings_video_enhancement_upscale_fhd">Увеличение до 1080p (тест)</string>
+    <string name="settings_video_enhancement_upscale_uhd">Увеличение до 4K (тест)</string>
     <string name="settings_video_enhancement_hint">Резкость и Апскейл обрабатывают кадр на GPU: настройки изображения телевизора (режим картинки, яркость, цвет) при этом не действуют</string>
     <string name="settings_keep_video_enhancement_on_drops_title">Не отключать улучшение при дропе кадров</string>
     <string name="settings_keep_video_enhancement_on_drops_hint">Улучшение видео остаётся включённым, даже если пропускаются кадры. Автоматического отключения не будет</string>

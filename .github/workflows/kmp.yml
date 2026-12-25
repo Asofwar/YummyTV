@@ -36,12 +36,23 @@ jobs:
                 run: |
                     sdk=$(awk -F'"' '/^android-compileSdk =/ {print $2}' gradle/libs.versions.toml)
                     minor=$(awk -F'"' '/^android-compileSdkMinor =/ {print $2}' gradle/libs.versions.toml)
-                    sdkmanager "platforms;android-$sdk.$minor"
+                    # Git Bash не подставляет .bat к имени команды
+                    if [ "$RUNNER_OS" = "Windows" ]; then manager=sdkmanager.bat; else manager=sdkmanager; fi
+                    "$manager" "platforms;android-$sdk.$minor"
+            -   name: Disable isolated projects on Windows
+                if: runner.os == 'Windows'
+                # Плагин Compose Desktop на Windows обращается к корневому проекту и с ними не собирается
+                run: |
+                    mkdir -p "$GRADLE_USER_HOME"
+                    echo "org.gradle.isolated-projects=false" >> "$GRADLE_USER_HOME/gradle.properties"
             -   name: Check KMP boundaries
                 if: runner.os == 'Linux'
                 run: python3 scripts/check_shared_logic.py
             -   name: Check shared and desktop code
-                run: ./gradlew :core:model:jvmTest desktopTest :desktopApp:test :desktopApp:classes
+                run: |
+                    # Тесты навигации открывают окно, а на Linux-раннере нет дисплея
+                    if [ "$RUNNER_OS" = "Linux" ]; then display="xvfb-run -a"; else display=""; fi
+                    $display ./gradlew :core:model:jvmTest desktopTest :desktopApp:test :desktopApp:classes
             -   name: Android host tests and Android app
                 if: runner.os == 'Linux'
                 run: ./gradlew testAndroidHostTest :app:assembleDebug testDebugUnitTest
