@@ -14,6 +14,8 @@ data class PlayerDiagnosticsInfo(
     val surfaceHeight: Int,
     val displayWidth: Int,
     val displayHeight: Int,
+    val maxDisplayWidth: Int,
+    val maxDisplayHeight: Int,
     val videoBitrate: Int,
     val videoCodec: String?,
     val droppedFrames: Int,

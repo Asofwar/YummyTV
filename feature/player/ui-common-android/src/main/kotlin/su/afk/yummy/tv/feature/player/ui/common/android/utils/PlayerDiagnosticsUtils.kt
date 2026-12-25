@@ -30,8 +30,9 @@ fun Player.buildDiagnosticsInfo(
     val videoFormat = currentTracks.groups
         .firstOrNull { it.type == C.TRACK_TYPE_VIDEO && it.isSelected }
         ?.let { group -> (0 until group.length).firstOrNull { group.isTrackSelected(it) }?.let(group::getTrackFormat) }
-    val displayMode = (context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager)
-        ?.getDisplay(Display.DEFAULT_DISPLAY)?.mode
+    val display = (context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager)?.getDisplay(Display.DEFAULT_DISPLAY)
+    val displayMode = display?.mode
+    val maxDisplayMode = display?.supportedModes?.maxByOrNull { it.physicalWidth * it.physicalHeight }
     return PlayerDiagnosticsInfo(
         playbackState = playbackState,
         playWhenReady = playWhenReady,
@@ -45,6 +46,8 @@ fun Player.buildDiagnosticsInfo(
         surfaceHeight = surfaceSize.height,
         displayWidth = displayMode?.physicalWidth ?: 0,
         displayHeight = displayMode?.physicalHeight ?: 0,
+        maxDisplayWidth = maxDisplayMode?.physicalWidth ?: 0,
+        maxDisplayHeight = maxDisplayMode?.physicalHeight ?: 0,
         videoBitrate = videoFormat?.bitrate?.takeIf { it > 0 } ?: 0,
         videoCodec = videoFormat?.sampleMimeType,
         droppedFrames = droppedFrames,

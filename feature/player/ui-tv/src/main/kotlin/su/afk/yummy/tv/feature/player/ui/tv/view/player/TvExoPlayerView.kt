@@ -41,6 +41,7 @@ import su.afk.yummy.tv.feature.player.ui.common.android.PlayerBlackBackdrop
 import su.afk.yummy.tv.feature.player.ui.common.android.PlayerBufferingIndicator
 import su.afk.yummy.tv.feature.player.ui.common.android.PlayerDecoderCapabilityEffect
 import su.afk.yummy.tv.feature.player.ui.common.android.PlayerDiagnosticsOverlay
+import su.afk.yummy.tv.feature.player.ui.common.android.PlayerDisplayModeEffect
 import su.afk.yummy.tv.feature.player.ui.common.android.PlayerEpisodeEndController
 import su.afk.yummy.tv.feature.player.ui.common.android.PlayerKeepScreenOnEffect
 import su.afk.yummy.tv.feature.player.ui.common.android.PlayerLifecycleEffect
@@ -316,6 +317,7 @@ internal fun TvExoPlayerView(
     val surfaceBounds = remember(state.videoEnhancementMode) {
         state.videoEnhancementMode.takeIf { it == VideoEnhancementMode.UPSCALE_UHD }?.upscaleBounds()
     }
+    PlayerDisplayModeEffect(surfaceBounds)
     PlayerDecoderCapabilityEffect(player = player, onEvent = onPlayerEvent)
 
     PlayerVideoEnhancementOverloadEffect(

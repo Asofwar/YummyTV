@@ -86,6 +86,8 @@ fun PlayerDiagnosticsOverlay(
             R.string.player_diag_output,
             data.displayWidth,
             data.displayHeight,
+            data.maxDisplayWidth,
+            data.maxDisplayHeight,
             data.surfaceWidth,
             data.surfaceHeight,
             data.sourceWidth,
