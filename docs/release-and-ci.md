@@ -48,6 +48,7 @@ release-вариант.
 | Workflow            | Когда                                     | Что делает                                                   |
 |---------------------|-------------------------------------------|--------------------------------------------------------------|
 | `android-build.yml` | `pull_request`, push в `main`/`master`    | Lint, unit-тесты, `assembleDebug`, `assembleRelease`, сводка |
+| `release.yml`       | вручную                                   | Подписанный release APK в GitHub Releases                    |
 | `unit-tests.yml`    | push в любую ветку, кроме `main`/`master` | `testDebugUnitTest`, при падении выгружает отчёты на 7 дней  |
 
 Особенности `android-build.yml`:
@@ -77,11 +78,31 @@ release-вариант.
   pre-release на GitHub).
 - Коммит версии называется `[RELEASE] <версия>` (например, `[RELEASE] 1.25`); тег `RELEASE`
   разрешён хуком `commit-msg`.
-- Дистрибуция — GitHub Releases `Helandy/YummyTV` (`UpdateConfig.GITHUB_OWNER`/`GITHUB_REPO`).
-- Конфигурации подписи для типа `release` в проекте нет: ни `signingConfig`, ни keystore, ни
-  скрипта подписи.
+- Дистрибуция — GitHub Releases `Helandy/YummyTV` (`UpdateConfig.GITHUB_OWNER`/`GITHUB_REPO`, владелец
+  задаётся свойством `yummytv.updateOwner`).
+- `signingConfig` для типа `release` в Gradle не задан; подписывает только `release.yml`.
 - `GitHubReleaseMapper`: из релиза берётся первый asset, оканчивающийся на `.apk`, иначе первый
   asset; релиз без asset'ов и черновик в обновления не попадают.
+
+## Выпуск из форка со своей подписью
+
+`release.yml` запускается вручную (Actions → Release → Run workflow; кнопка видна, когда файл есть в
+ветке по умолчанию). Он собирает release APK, подписывает его ключом из секретов и публикует в GitHub
+Releases того же репозитория.
+
+| Секрет              | Обязателен | Что в нём                                              |
+|---------------------|------------|--------------------------------------------------------|
+| `KEYSTORE_BASE64`   | да         | Файл keystore (`.jks`/`.p12`) в base64                 |
+| `KEYSTORE_PASSWORD` | да         | Пароль хранилища                                       |
+| `KEY_ALIAS`         | нет        | Алиас, если в хранилище несколько ключей               |
+| `KEY_PASSWORD`      | нет        | Пароль ключа, если отличается от пароля хранилища      |
+
+- `applicationId` такой сборки `su.afk.yummy.tv.fork`: Android не ставит APK с другой подписью поверх
+  официального, поэтому она живёт рядом с ним.
+- Версия: первые три числа `yummytv.versionName` и номер запуска (`2.0.0.7`), `versionCode` равен
+  `100000 + номер запуска`. Обе растут сами, править `gradle.properties` не нужно.
+- `yummytv.updateOwner` подменяется владельцем репозитория, и приложение обновляется из релизов форка.
+- Ключ нельзя терять: APK с другим ключом поверх установленного не встанет.
 
 ## Самообновление
 

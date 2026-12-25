@@ -3,7 +3,31 @@ plugins {
     id("yummytv.kmp.library")
 }
 
+val updateOwner = providers.gradleProperty("yummytv.updateOwner").get()
+
+val generateUpdateBuildConfig = tasks.register("generateUpdateBuildConfig") {
+    val outputDir = layout.buildDirectory.dir("generated/source/buildConfig/commonMain/kotlin")
+    inputs.property("owner", updateOwner)
+    outputs.dir(outputDir)
+    doLast {
+        val out = outputDir.get().asFile.resolve("su/afk/yummy/tv/data/update/UpdateBuildConfig.kt")
+        out.parentFile.mkdirs()
+        out.writeText(
+            """
+            package su.afk.yummy.tv.data.update
+
+            internal object UpdateBuildConfig {
+                const val GITHUB_OWNER: String = "${inputs.properties["owner"]}"
+            }
+            """.trimIndent() + "\n",
+        )
+    }
+}
+
 kotlin {
+    sourceSets.named("commonMain") {
+        kotlin.srcDir(generateUpdateBuildConfig)
+    }
     android {
         namespace = "su.afk.yummy.tv.data.update"
         withHostTest { isIncludeAndroidResources = true }
