@@ -3,9 +3,9 @@ package su.afk.yummy.tv.feature.player.ui.common.android.utils
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.FourK
 import androidx.compose.material.icons.filled.Hd
 import androidx.compose.material.icons.filled.HighQuality
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -30,5 +30,5 @@ fun VideoEnhancementMode.icon(): ImageVector = when (this) {
     VideoEnhancementMode.SHARPEN -> Icons.Filled.AutoFixHigh
     VideoEnhancementMode.QUALITY -> Icons.Filled.HighQuality
     VideoEnhancementMode.UPSCALE_FHD -> Icons.Filled.Hd
-    VideoEnhancementMode.UPSCALE_UHD -> Icons.Filled.FourK
+    VideoEnhancementMode.UPSCALE_UHD -> Icons.Filled.Tv
 }
