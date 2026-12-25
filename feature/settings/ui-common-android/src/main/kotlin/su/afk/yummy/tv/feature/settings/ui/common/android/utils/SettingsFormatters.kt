@@ -158,6 +158,8 @@ import su.afk.yummy.tv.feature.settings.resources.settings_torrent_sort_title_na
 import su.afk.yummy.tv.feature.settings.resources.settings_video_enhancement_off
 import su.afk.yummy.tv.feature.settings.resources.settings_video_enhancement_quality
 import su.afk.yummy.tv.feature.settings.resources.settings_video_enhancement_sharpen
+import su.afk.yummy.tv.feature.settings.resources.settings_video_enhancement_upscale_fhd
+import su.afk.yummy.tv.feature.settings.resources.settings_video_enhancement_upscale_uhd
 @Composable
 fun SeasonalTheme.enabledHint(): String = stringResource(
     when (this) {
