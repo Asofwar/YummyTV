@@ -305,7 +305,6 @@ fun PosterCardSize.label(): String = stringResource(
     },
 )
 
-
 @Composable
 fun LibraryContinueWatchingCardSize.label(): String = stringResource(
     when (this) {
@@ -562,5 +561,7 @@ fun VideoEnhancementMode.label(): String = stringResource(
         VideoEnhancementMode.OFF -> Res.string.settings_video_enhancement_off
         VideoEnhancementMode.SHARPEN -> Res.string.settings_video_enhancement_sharpen
         VideoEnhancementMode.QUALITY -> Res.string.settings_video_enhancement_quality
+        VideoEnhancementMode.UPSCALE_FHD -> Res.string.settings_video_enhancement_upscale_fhd
+        VideoEnhancementMode.UPSCALE_UHD -> Res.string.settings_video_enhancement_upscale_uhd
     },
 )

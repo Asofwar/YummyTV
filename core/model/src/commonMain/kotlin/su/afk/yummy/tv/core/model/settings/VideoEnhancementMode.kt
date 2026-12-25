@@ -1,7 +1,10 @@
 package su.afk.yummy.tv.core.model.settings
 
 /** Улучшение картинки в плеере; одновременно активен только один режим. */
-enum class VideoEnhancementMode {
+enum class VideoEnhancementMode(
+    /** Режим рассчитан на экран телевизора, на мобилке его не показываем. */
+    val tvOnly: Boolean = false,
+) {
     /** Без обработки: видео идёт прямо на аппаратный вывод, режим картинки ТВ работает. */
     OFF,
 
@@ -10,4 +13,10 @@ enum class VideoEnhancementMode {
 
     /** Anime4K Restore CNN S: восстанавливает линии и убирает артефакты сжатия; тяжелее резкости. */
     QUALITY,
+
+    /** Экспериментальный: увеличивает кадр до 1080p шейдером Snapdragon GSR. */
+    UPSCALE_FHD(tvOnly = true),
+
+    /** Экспериментальный: то же до 4K; поверхность плеера тоже становится 4K. */
+    UPSCALE_UHD(tvOnly = true),
 }

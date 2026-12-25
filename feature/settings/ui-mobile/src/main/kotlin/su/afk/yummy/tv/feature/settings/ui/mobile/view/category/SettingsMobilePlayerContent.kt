@@ -3,24 +3,12 @@ package su.afk.yummy.tv.feature.settings.ui.mobile.view.category
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.stringResource
 import su.afk.yummy.tv.core.model.settings.BrowserUserAgentProfile
 import su.afk.yummy.tv.core.model.settings.PlayerBufferProfile
 import su.afk.yummy.tv.core.model.settings.VideoEnhancementMode
 import su.afk.yummy.tv.feature.settings.SettingsState
-import su.afk.yummy.tv.feature.settings.ui.common.android.utils.detailsText
-import su.afk.yummy.tv.feature.settings.ui.common.android.utils.label
-import su.afk.yummy.tv.feature.settings.ui.common.android.utils.videoQualitySliderEntries
-import su.afk.yummy.tv.feature.settings.ui.mobile.model.SettingsMobilePicker
-import su.afk.yummy.tv.feature.settings.ui.mobile.utils.hint
-import su.afk.yummy.tv.feature.settings.ui.mobile.utils.icon
-import su.afk.yummy.tv.feature.settings.ui.mobile.utils.label
-import su.afk.yummy.tv.feature.settings.ui.mobile.view.SettingsMobileActionRow
-import su.afk.yummy.tv.feature.settings.ui.mobile.view.SettingsMobileOptionRow
-import su.afk.yummy.tv.feature.settings.ui.mobile.view.SettingsMobileSection
-import su.afk.yummy.tv.feature.settings.ui.mobile.view.SettingsMobileSliderRow
-import su.afk.yummy.tv.feature.settings.ui.mobile.view.SettingsMobileToggleRow
 import su.afk.yummy.tv.feature.settings.resources.Res
 import su.afk.yummy.tv.feature.settings.resources.settings_adaptive_video_quality_hint
 import su.afk.yummy.tv.feature.settings.resources.settings_adaptive_video_quality_title
@@ -47,6 +35,18 @@ import su.afk.yummy.tv.feature.settings.resources.settings_video_enhancement_lab
 import su.afk.yummy.tv.feature.settings.resources.settings_volume_stabilization_disabled
 import su.afk.yummy.tv.feature.settings.resources.settings_volume_stabilization_enabled
 import su.afk.yummy.tv.feature.settings.resources.settings_volume_stabilization_label
+import su.afk.yummy.tv.feature.settings.ui.common.android.utils.detailsText
+import su.afk.yummy.tv.feature.settings.ui.common.android.utils.label
+import su.afk.yummy.tv.feature.settings.ui.common.android.utils.videoQualitySliderEntries
+import su.afk.yummy.tv.feature.settings.ui.mobile.model.SettingsMobilePicker
+import su.afk.yummy.tv.feature.settings.ui.mobile.utils.hint
+import su.afk.yummy.tv.feature.settings.ui.mobile.utils.icon
+import su.afk.yummy.tv.feature.settings.ui.mobile.utils.label
+import su.afk.yummy.tv.feature.settings.ui.mobile.view.SettingsMobileActionRow
+import su.afk.yummy.tv.feature.settings.ui.mobile.view.SettingsMobileOptionRow
+import su.afk.yummy.tv.feature.settings.ui.mobile.view.SettingsMobileSection
+import su.afk.yummy.tv.feature.settings.ui.mobile.view.SettingsMobileSliderRow
+import su.afk.yummy.tv.feature.settings.ui.mobile.view.SettingsMobileToggleRow
 @Composable
 internal fun SettingsMobilePlayerContent(
     state: SettingsState.State,
@@ -140,15 +140,16 @@ internal fun SettingsMobilePlayerContent(
             }
         }
         SettingsMobileSection(title = stringResource(Res.string.settings_section_video)) {
+            val enhancementModes = VideoEnhancementMode.entries.filterNot { it.tvOnly }
             SettingsMobileSliderRow(
                 label = stringResource(Res.string.settings_video_enhancement_label),
-                valueLabel = { VideoEnhancementMode.entries[it].label() },
+                valueLabel = { enhancementModes[it].label() },
                 hint = stringResource(Res.string.settings_video_enhancement_hint),
-                value = VideoEnhancementMode.entries.indexOf(state.videoEnhancementMode).coerceAtLeast(0),
-                valueRange = 0..VideoEnhancementMode.entries.lastIndex,
+                value = enhancementModes.indexOf(state.videoEnhancementMode).coerceAtLeast(0),
+                valueRange = 0..enhancementModes.lastIndex,
                 enabled = true,
                 onValueCommitted = {
-                    onEvent(SettingsState.Event.VideoEnhancementModeSelected(VideoEnhancementMode.entries[it]))
+                    onEvent(SettingsState.Event.VideoEnhancementModeSelected(enhancementModes[it]))
                 },
             )
             SettingsMobileToggleRow(

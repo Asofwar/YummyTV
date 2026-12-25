@@ -34,6 +34,9 @@ import androidx.media3.ui.compose.SURFACE_TYPE_SURFACE_VIEW
 import su.afk.yummy.tv.core.model.settings.PlayerResizeMode
 import su.afk.yummy.tv.core.model.settings.VideoEnhancementMode
 import su.afk.yummy.tv.feature.player.PlayerState
+import su.afk.yummy.tv.feature.player.model.PlayerNextEpisodeSource
+import su.afk.yummy.tv.feature.player.model.PlayerNextEpisodeUnavailable
+import su.afk.yummy.tv.feature.player.model.PlayerPlaybackUiState
 import su.afk.yummy.tv.feature.player.ui.common.android.PlayerBlackBackdrop
 import su.afk.yummy.tv.feature.player.ui.common.android.PlayerBufferingIndicator
 import su.afk.yummy.tv.feature.player.ui.common.android.PlayerDecoderCapabilityEffect
@@ -67,15 +70,15 @@ import su.afk.yummy.tv.feature.player.ui.common.android.rememberPlayerStepSeekTo
 import su.afk.yummy.tv.feature.player.ui.common.android.rememberPlayerSystemVolumeController
 import su.afk.yummy.tv.feature.player.ui.common.android.rememberPlayerTrackMenu
 import su.afk.yummy.tv.feature.player.ui.common.android.rememberPlayerVolumeController
+import su.afk.yummy.tv.feature.player.ui.common.android.rememberRenderedQuality
+import su.afk.yummy.tv.feature.player.ui.common.android.rememberSurfaceResolutionPlayer
 import su.afk.yummy.tv.feature.player.ui.common.android.service.rememberPlayerPlaybackSessionClient
 import su.afk.yummy.tv.feature.player.ui.common.android.toastIcon
 import su.afk.yummy.tv.feature.player.ui.common.android.utils.toProgressSource
+import su.afk.yummy.tv.feature.player.ui.common.android.utils.upscaleBounds
 import su.afk.yummy.tv.feature.player.ui.common.android.view.PlayerEndPromptCountdownEffect
 import su.afk.yummy.tv.feature.player.ui.tv.model.PanelReturnFocusTarget
 import su.afk.yummy.tv.feature.player.ui.tv.model.PlayerControlFocusTarget
-import su.afk.yummy.tv.feature.player.model.PlayerNextEpisodeSource
-import su.afk.yummy.tv.feature.player.model.PlayerNextEpisodeUnavailable
-import su.afk.yummy.tv.feature.player.model.PlayerPlaybackUiState
 import su.afk.yummy.tv.feature.player.ui.tv.model.TvOpenSubtitlesActions
 import su.afk.yummy.tv.feature.player.ui.tv.model.TvPlayerExitState
 import su.afk.yummy.tv.feature.player.ui.tv.model.TvPlayerPanel
@@ -86,7 +89,6 @@ import su.afk.yummy.tv.feature.player.ui.tv.utils.tvPlayerContentScale
 import su.afk.yummy.tv.feature.player.ui.tv.view.TvPlayerRecoveryHint
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.seconds
-import su.afk.yummy.tv.feature.player.ui.common.android.rememberRenderedQuality
 
 @OptIn(UnstableApi::class)
 @Composable
@@ -304,7 +306,16 @@ internal fun TvExoPlayerView(
     }
 
     val masterUrl = playback.playbackUrl.takeIf { playback.videoHeightCap != null }
-    val renderedQuality = rememberRenderedQuality(player, masterUrl, playback.activeQuality)
+    val renderedQuality = rememberRenderedQuality(
+        player = player,
+        master = masterUrl,
+        selected = playback.activeQuality,
+        upscaling = state.videoEnhancementMode.upscaleBounds() != null,
+    )
+    // 1080p помещается в обычную поверхность, увеличивать буфер нужно только ради 4K.
+    val surfaceBounds = remember(state.videoEnhancementMode) {
+        state.videoEnhancementMode.takeIf { it == VideoEnhancementMode.UPSCALE_UHD }?.upscaleBounds()
+    }
     PlayerDecoderCapabilityEffect(player = player, onEvent = onPlayerEvent)
 
     PlayerVideoEnhancementOverloadEffect(
@@ -445,7 +456,7 @@ internal fun TvExoPlayerView(
         // назад, его слой с последним кадром иначе висит поверх возвращаемого экрана.
         if (!exitState.requested) {
             ContentFrame(
-                player = player,
+                player = rememberSurfaceResolutionPlayer(player, surfaceBounds),
                 surfaceType = SURFACE_TYPE_SURFACE_VIEW,
                 contentScale = tvPlayerContentScale(state.resizeMode, state.zoomLevel),
                 keepContentOnReset = state.isPlaybackRecovering,

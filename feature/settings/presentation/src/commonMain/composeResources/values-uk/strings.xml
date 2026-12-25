@@ -170,6 +170,8 @@
     <string name="settings_video_enhancement_off">Вимк</string>
     <string name="settings_video_enhancement_sharpen">Різкість</string>
     <string name="settings_video_enhancement_quality">Апскейл</string>
+    <string name="settings_video_enhancement_upscale_fhd">Збільшення до 1080p (тест)</string>
+    <string name="settings_video_enhancement_upscale_uhd">Збільшення до 4K (тест)</string>
     <string name="settings_video_enhancement_hint">Різкість і Апскейл обробляють кадр на GPU: налаштування зображення телевізора (режим картинки, яскравість, колір) при цьому не діють</string>
     <string name="settings_keep_video_enhancement_on_drops_title">Не вимикати покращення при дропі кадрів</string>
     <string name="settings_keep_video_enhancement_on_drops_hint">Покращення відео лишається ввімкненим, навіть якщо пропускаються кадри. Автоматичного вимкнення не буде</string>

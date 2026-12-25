@@ -1,5 +1,6 @@
 package su.afk.yummy.tv.feature.player.ui.common.android
 
+import androidx.media3.common.VideoSize
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,7 +13,7 @@ import kotlinx.coroutines.flow.asSharedFlow
  * Сервис и UI живут в одном процессе, поэтому достаточно синглтона.
  */
 
-class PlayerQualitySignals() {
+class PlayerQualitySignals {
     internal val dashRoutes = MutableStateFlow<DashCdnRoutes?>(null)
 
     private val mutableEvents = MutableSharedFlow<Signal>(
@@ -20,6 +21,9 @@ class PlayerQualitySignals() {
         onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
     val events: SharedFlow<Signal> = mutableEvents.asSharedFlow()
+
+    /** Размер кадра на входе декодера: `Player.videoSize` при увеличении видео отдаёт уже увеличенный. */
+    internal val decoderInputSize = MutableStateFlow(VideoSize.UNKNOWN)
 
     fun emitDroppedFrames(count: Int) {
         mutableEvents.tryEmit(Signal.DroppedFrames(count))

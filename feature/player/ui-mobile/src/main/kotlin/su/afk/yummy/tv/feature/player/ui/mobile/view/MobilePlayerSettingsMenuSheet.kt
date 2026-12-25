@@ -31,12 +31,12 @@ import androidx.compose.ui.unit.dp
 import su.afk.yummy.tv.core.designsystem.baseScreen.BaseBottomSheet
 import su.afk.yummy.tv.core.designsystem.baseScreen.HideSheetWindowSystemBars
 import su.afk.yummy.tv.core.model.settings.VideoEnhancementMode
+import su.afk.yummy.tv.feature.player.presentation.R
 import su.afk.yummy.tv.feature.player.ui.common.android.utils.icon
 import su.afk.yummy.tv.feature.player.ui.common.android.utils.label
 import su.afk.yummy.tv.feature.player.ui.mobile.model.MobilePlayerSettingsMenuActions
 import su.afk.yummy.tv.feature.player.ui.mobile.model.MobilePlayerSettingsMenuModel
 import su.afk.yummy.tv.feature.player.ui.mobile.model.MobilePlayerSettingsPage
-import su.afk.yummy.tv.feature.player.presentation.R
 
 /**
  * Единое меню настроек плеера в стиле YouTube: одна шторка с главным списком (качество, скорость,
@@ -226,7 +226,7 @@ internal fun MobilePlayerSettingsMenuSheet(
                         .fillMaxWidth()
                         .padding(horizontal = 24.dp, vertical = 4.dp),
                 )
-                VideoEnhancementMode.entries.forEach { mode ->
+                VideoEnhancementMode.entries.filterNot { it.tvOnly }.forEach { mode ->
                     MobilePlayerMenuRow(
                         icon = mode.icon(),
                         label = mode.label(),
